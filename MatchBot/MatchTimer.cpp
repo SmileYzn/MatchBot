@@ -75,16 +75,12 @@ void CMatchTimer::Task(int PlayersMin)
 
 		if (RemainTime > 0)
 		{
-			struct tm* tm_info = localtime(&RemainTime);
+			char Time[16];
 
-			if (tm_info)
-			{
-				char Time[16];
+			// Format the remaining seconds as mm:ss (a duration, not a time of day: no time zone conversion)
+			Q_snprintf(Time, sizeof(Time), "%02d:%02d", static_cast<int>(RemainTime / 60), static_cast<int>(RemainTime % 60));
 
-				strftime(Time, sizeof(Time), "%M:%S", tm_info);
-
-				gMatchUtil.HudMessage(NULL, gMatchUtil.HudParam(0, 255, 0, -1.0, 0.2, 0, 0.53, 0.53, 0.0, 0.0, 1), "%s^n%s", _T("STARTING MATCH"), Time);
-			}
+			gMatchUtil.HudMessage(NULL, gMatchUtil.HudParam(0, 255, 0, -1.0, 0.2, 0, 0.53, 0.53, 0.0, 0.0, 1), "%s^n%s", _T("STARTING MATCH"), Time);
 		}
 		else
 		{

@@ -167,22 +167,14 @@ void CMatchPause::Pause()
 	// Remain time in seconds
 	time_t RemainTime = static_cast<time_t>(PauseTime);
 
-	// Create time struct
-	struct tm* tm_info = localtime(&RemainTime);
+	// Time String
+	char Time[16] = { 0 };
 
-	// If has data
-	if (tm_info)
-	{
-		// Time String
-		char Time[16] = { 0 };
+	// Format the remaining seconds as mm:ss (a duration, not a time of day: no time zone conversion)
+	Q_snprintf(Time, sizeof(Time), "%02d:%02d", static_cast<int>(RemainTime / 60), static_cast<int>(RemainTime % 60));
 
-		// If formated string with time 
-		if (strftime(Time, sizeof(Time), "%M:%S", tm_info) > 0)
-		{
-			// Send message
-			gMatchUtil.SayText(nullptr, PRINT_TEAM_DEFAULT, _T("Match paused: Match will continue in ^3%s^1."), Time);
-		}
-	}
+	// Send message
+	gMatchUtil.SayText(nullptr, PRINT_TEAM_DEFAULT, _T("Match paused: Match will continue in ^3%s^1."), Time);
 }
 
 // Pause Timer Count Function
@@ -200,28 +192,20 @@ void CMatchPause::PauseTimer(int PauseTime)
 		// If has time
 		if (RemainTime > 0)
 		{
-			// Get time structure
-			struct tm* tm_info = localtime(&RemainTime);
+			// Char array
+			char Time[16];
 
-			// If has data
-			if (tm_info)
+			// Format the remaining seconds as mm:ss (a duration, not a time of day: no time zone conversion)
+			Q_snprintf(Time, sizeof(Time), "%02d:%02d", static_cast<int>(RemainTime / 60), static_cast<int>(RemainTime % 60));
+
+			// Send message
+			if (!gMatchPause.m_PauseTeam.empty())
 			{
-				// Char array
-				char Time[16];
-
-				// Format time to char array
-				if (strftime(Time, sizeof(Time), "%M:%S", tm_info) > 0)
-				{
-					// Send message
-					if (!gMatchPause.m_PauseTeam.empty())
-					{
-						gMatchUtil.HudMessage(nullptr, gMatchUtil.HudParam(0, 255, 0, -1.0, 0.2, 0, 0.53, 0.53, 0.0, 0.0, 1), _T("MATCH PAUSED BY %s^n%s LEFT"), gMatchPause.m_PauseTeam.c_str(), Time);
-					}
-					else
-					{
-						gMatchUtil.HudMessage(nullptr, gMatchUtil.HudParam(0, 255, 0, -1.0, 0.2, 0, 0.53, 0.53, 0.0, 0.0, 1), _T("MATCH PAUSED^n%s LEFT"), Time);
-					}
-				}
+				gMatchUtil.HudMessage(nullptr, gMatchUtil.HudParam(0, 255, 0, -1.0, 0.2, 0, 0.53, 0.53, 0.0, 0.0, 1), _T("MATCH PAUSED BY %s^n%s LEFT"), gMatchPause.m_PauseTeam.c_str(), Time);
+			}
+			else
+			{
+				gMatchUtil.HudMessage(nullptr, gMatchUtil.HudParam(0, 255, 0, -1.0, 0.2, 0, 0.53, 0.53, 0.0, 0.0, 1), _T("MATCH PAUSED^n%s LEFT"), Time);
 			}
 		}
 		else
