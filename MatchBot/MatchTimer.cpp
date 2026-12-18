@@ -54,7 +54,8 @@ int CMatchTimer::GetDelay()
 
 void CMatchTimer::Task(int PlayersMin)
 {
-	auto NeededCount = (PlayersMin - gMatchUtil.GetPlayers(true, true).size());
+	// Signed count: more players in teams than the minimum must give a negative value, not wrap around
+	auto NeededCount = (PlayersMin - static_cast<int>(gMatchUtil.GetPlayers(true, true).size()));
 
 	if (NeededCount > 0)
 	{
