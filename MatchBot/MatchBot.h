@@ -183,8 +183,8 @@ private:
 	// Match Bot Config Variables
 	std::array<cvar_t*, STATE_END + 1U> m_Config;
 
-	// Player Scores
-	std::array<std::array<std::array<int, 2>, STATE_END + 1U>, MAX_CLIENTS + 1U> m_Point;
+	// Player Scores (m_Point[State][EntityIndex][0 Frags, 1 Deaths])
+	std::array<std::array<std::array<int, 2>, MAX_CLIENTS + 1U>, STATE_END + 1U> m_Point;
 
 public:
 	// Server variables
